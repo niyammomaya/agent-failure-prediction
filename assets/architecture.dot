@@ -1,0 +1,15 @@
+digraph Pipeline {
+ graph [rankdir=TB, bgcolor="#ffffff", pad="0.24", nodesep="0.32", ranksep="0.4", fontname="DejaVu Sans", labelloc=t, label="EXECUTION LOGS → FAILURE PREDICTION", fontsize=21, fontcolor="#17233b"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.22,0.15", color="#cbd5e1", fillcolor="#f1f5f9", fontcolor="#17233b", penwidth=1.3];
+ edge [color="#64748b", arrowsize=0.75, penwidth=1.4, fontname="DejaVu Sans", fontsize=10, fontcolor="#475569"];
+ sources [label="SWE-bench Verified\nSWE-agent · OpenHands · mini-SWE-agent\n4,965 runs / 196,501 steps", fillcolor="#e0e7ff", color="#818cf8"];
+ normalize [label="Native parsing & normalization\nAction/outcome tokens · character counts · official labels"];
+ desc [label="Descriptive whole-run analysis\nPrefixSpan · difficulty strata\nMinHash / LSH + exact Jaccard", fillcolor="#f3e8ff", color="#c084fc"];
+ split [label="Task-disjoint outer folds\nTrain / calibrate / test", fillcolor="#dbeafe", color="#60a5fa"];
+ prefix [label="Observed prefix only\nSteps 5, 10, 15, 20, 30, 40\nTraining-fold feature fitting", fillcolor="#dbeafe", color="#60a5fa"];
+ models [label="Logistic regression · LightGBM · GRU\nFixed-cohort and deployment evaluation", fillcolor="#dbeafe", color="#60a5fa"];
+ calibrate [label="Reserved calibration scores\nSplit-conformal stopping thresholds", fillcolor="#dcfce7", color="#4ade80"];
+ replay [label="Held-out first-stop replay\nCost proxy · failure catch · false stops", fillcolor="#dcfce7", color="#4ade80"];
+ transfer [label="Held-framework evaluation\nTransfer performance & threshold risk", fillcolor="#fef3c7", color="#fbbf24"];
+ sources -> normalize; normalize -> desc; normalize -> split; {rank=same; desc; split;} split -> prefix -> models -> calibrate -> replay; models -> transfer; {rank=same; calibrate; transfer;}
+}
